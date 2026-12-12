@@ -5,7 +5,8 @@ Welcome to the organization-wide `.github` repository of [AvalonWave Software](h
 ## What's in this repository
 
 - [`profile/README.md`](profile/README.md) is the public organization profile shown on [github.com/AvalonWaveSoftware](https://github.com/AvalonWaveSoftware). It's the short, light version of who we are and what we build.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) is the AvalonWave Secure Contribution Standard. It's a security-first guide written so that you, or your AI coding agent, can follow it before contributing, and every contribution is reviewed against it. GitHub uses it as the default contributing guide for any organization repository that doesn't have its own. Its [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions) section explains our standards and what we ask of AI-assisted work.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) is our contributing guide. GitHub uses it as the default contributing guide for any organization repository that doesn't have its own. Its [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions) section explains our standards, what we ask of AI-assisted work, and what gets a pull request accepted.
+- [`AGENTS.md`](AGENTS.md) is the AvalonWave Software Secure Contribution Standard, written as a prompt for you or your AI coding agent to follow before contributing. Every contribution goes through a security review against these same standards.
 - This `README.md` is only for this repository.
 
 The projects themselves live in their own repositories, listed below.
@@ -61,9 +62,9 @@ The full table, with a line on what each standard covers, is in [CONTRIBUTING.md
 
 **We're pro-AI contributions.** If your code was written with an AI coding tool, assistant or agent, you're welcome here. We assume you used AI, so we don't require a personal review of AI output. As we like to put it: "We'll have our AI Slop review your AI's Slop."
 
-What matters is how the code is made. The pipeline that produces your change needs to follow the same standards our AI agent team follows. Here's how to contribute:
+What matters is how the code is made. The pipeline that produces your change needs to follow the same standards our AI agent team follows. Our contribution standards apply to every contribution, human or AI. Here's how to contribute:
 
-1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), and give it to your AI coding agent as its instructions.
+1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), and give [`AGENTS.md`](AGENTS.md) to your AI coding agent as its instructions.
 2. Follow [How your AI pipeline needs to follow these standards](CONTRIBUTING.md#how-your-ai-pipeline-needs-to-follow-these-standards), and paste the [AI contribution checklist](CONTRIBUTING.md#ai-contribution-checklist) into your pull request.
 3. Preferably, run your own security review and QA run before you open the pull request.
 4. Open the pull request on the relevant project repository.
