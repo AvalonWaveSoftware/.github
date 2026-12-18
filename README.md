@@ -6,7 +6,7 @@ Welcome to the organization-wide `.github` repository of [AvalonWave Software](h
 
 - [`profile/README.md`](profile/README.md) is the public organization profile shown on [github.com/AvalonWaveSoftware](https://github.com/AvalonWaveSoftware). It's the short, light version of who we are and what we build.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) is our contributing guide. GitHub uses it as the default contributing guide for any organization repository that doesn't have its own. Its [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions) section explains our standards, what we ask of AI-assisted work, and what gets a pull request accepted.
-- [`AGENTS.md`](AGENTS.md) is the AvalonWave Software Secure Contribution Standard, written as a prompt for you or your AI coding agent to follow before contributing. Every contribution goes through a security review against these same standards.
+- [`AGENTS.md`](AGENTS.md) is the Secure Engineering & Contribution Standard (Agent & Subagent Prompt), written as the governing standard for an AI coding agent and its subagents to follow before contributing. Every contribution goes through security review and layered QA verification against these same standards.
 - This `README.md` is only for this repository.
 
 The projects themselves live in their own repositories, listed below.
@@ -50,11 +50,11 @@ The release pipeline is deliberately short. On the final build, there is **one s
 
 ## Our standards
 
-We include our federal (NIST) and ISO standards and the SEI CERT coding standards for uniformity, and everything is evaluated against them. Our team and its AI agents follow these standards in our development pipeline:
+We include our federal (NIST) standards, the SEI CERT coding standards, and MITRE CWE for uniformity, and everything is evaluated against them. Our team and its AI agents follow these standards in our development pipeline:
 
-- **Federal (NIST):** NIST system development life cycle (SDLC) guidance, NIST SSDF (SP 800-218), NIST SP 800-53, NIST CSF 2.0, NIST SP 800-161 and NIST SP 800-193.
-- **ISO:** ISO/IEC 27001 and ISO/IEC 27034.
+- **Federal (NIST):** NIST SP 800-160 Vol. 1 Rev. 1 (Engineering Trustworthy Secure Systems), NIST SSDF (SP 800-218, v1.1), NIST CSF 2.0, NIST SP 800-53 Rev. 5 (Release 5.2.0), NIST SP 800-53A Rev. 5 (Release 5.2.0), NISTIR 8397 (2021), the NIST Cryptographic & Authentication Standards (FIPS 140-3, SP 800-57 Part 1 Rev. 5, SP 800-131A Rev. 2, SP 800-52 Rev. 2, and SP 800-63B-4), NIST SP 800-161 Rev. 1, and NIST SP 800-193.
 - **SEI CERT:** the SEI CERT Coding Standards.
+- **MITRE CWE:** the MITRE Common Weakness Enumeration (CWE).
 
 The full table, with a line on what each standard covers, is in [CONTRIBUTING.md](CONTRIBUTING.md#standards-our-ai-agent-team-follows).
 
@@ -64,17 +64,18 @@ The full table, with a line on what each standard covers, is in [CONTRIBUTING.md
 
 What matters is how the code is made. The pipeline that produces your change needs to follow the same standards our AI agent team follows. Our contribution standards apply to every contribution, human or AI. Here's how to contribute:
 
-1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), and give [`AGENTS.md`](AGENTS.md) to your AI coding agent as its instructions.
-2. Follow [How your AI pipeline needs to follow these standards](CONTRIBUTING.md#how-your-ai-pipeline-needs-to-follow-these-standards), and paste the [AI contribution checklist](CONTRIBUTING.md#ai-contribution-checklist) into your pull request.
-3. Preferably, run your own security review and QA run before you open the pull request.
+1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), and give [`AGENTS.md`](AGENTS.md) to your AI coding agent and its subagents as their governing standard.
+2. Follow [How your AI pipeline needs to follow these standards](CONTRIBUTING.md#how-your-ai-pipeline-needs-to-follow-these-standards), and paste the [AI & Subagent Contribution Checklist](CONTRIBUTING.md#ai--subagent-contribution-checklist) and structured handoff into your pull request.
+3. Complete the independent security review and layered QA verification on a frozen candidate build, with bounded remediation (up to 3 cycles) and post-remediation re-verification after any fix, before you open the pull request.
 4. Open the pull request on the relevant project repository.
 
-**What gets a pull request accepted.** Our review decides. "We don't mind cleaning up some of your slop, if it's within reasonable quantity." In practice, a contribution is acceptable when the review finds:
+**What gets a pull request accepted.** Our review decides. "We don't mind cleaning up some of your slop, if it's within reasonable quantity." In practice, a contribution is ready for human review and acceptable when:
 
-- **No Critical or High findings.**
-- **Only a low number of Medium and Low findings.** What counts as a low number is up to the maintainers.
+- **Zero Critical or High findings** remain open.
+- **Medium and Low findings** are resolved in remediation, or only a minimal number remain, explicitly documented with rationale, without compromising security boundaries. What counts as acceptable is up to the maintainers.
+- **All required Verification Gates and Post-Remediation Re-Verification passes** ran on the Final Verified Build with traceable evidence.
 
-Maintainers enforce these standards, and exceptions or deviations are allowed at the maintainers' discretion, decided case by case. To ask for one, request it in the pull request, say which standard it relates to, and explain why. Details are in [Enforcement and exceptions](CONTRIBUTING.md#enforcement-and-exceptions).
+Maintainers enforce these standards, and exceptions or deviations are allowed at the maintainers' discretion, decided case by case. To ask for one, request it in the pull request, citing the exact rule or standard, technical justification, and any compensating controls. Details are in [Enforcement and exceptions](CONTRIBUTING.md#enforcement-and-exceptions).
 
 ## Help
 
