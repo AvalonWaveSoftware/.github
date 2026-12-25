@@ -6,7 +6,8 @@ Welcome to the organization-wide `.github` repository of [AvalonWave Software](h
 
 - [`profile/README.md`](profile/README.md) is the public organization profile shown on [github.com/AvalonWaveSoftware](https://github.com/AvalonWaveSoftware). It's the short, light version of who we are and what we build.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) is our contributing guide. GitHub uses it as the default contributing guide for any organization repository that doesn't have its own. Its [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions) section explains our standards, what we ask of AI-assisted work, and what gets a pull request accepted.
-- [`AGENTS.md`](AGENTS.md) is the Secure Engineering & Contribution Standard (Agent & Subagent Prompt), written as the governing standard for an AI coding agent and its subagents to follow before contributing. Every contribution goes through security review and layered QA verification against these same standards.
+- [`AGENTS.md`](AGENTS.md) is the Agent Pipeline Index. It maps each stage of our six-stage pipeline to its role card and defines the mandatory Stage 1 Scope Contract gate rule.
+- [`agents/`](agents/) contains the modular rule and role cards loaded by stage: [`agents/core.md`](agents/core.md) (shared rules loaded for every stage) and the stage-specific role cards ([`00-lead.md`](agents/00-lead.md), [`01-arch.md`](agents/01-arch.md), [`02-impl.md`](agents/02-impl.md), [`03-sec.md`](agents/03-sec.md), [`04-qa.md`](agents/04-qa.md), and [`05-docs.md`](agents/05-docs.md)). Each stage loads **only** `agents/core.md` plus its single active role card.
 - This `README.md` is only for this repository.
 
 The projects themselves live in their own repositories, listed below.
@@ -37,16 +38,18 @@ Platform-Game is Kable's first game. The [FirstGame](https://github.com/AvalonWa
 
 ## How we work
 
-Our software is developed by an AI agent team. Each agent has a stakeholder role:
+Our software is developed by a modular, six-stage AI agent pipeline indexed in [`AGENTS.md`](AGENTS.md). Every stage loads [`agents/core.md`](agents/core.md) plus only its own role card:
 
-- **Architecture and programming:** designs and builds the software.
-- **Code security:** reviews code for security.
-- **QA, commit and build:** tests the build, and commits and builds through the normal path.
-- **Documentation and marketing:** writes and maintains the docs and the public-facing copy, such as this README.
+- **Stage 0 / All — Team Lead (Orchestrator)** ([`agents/00-lead.md`](agents/00-lead.md)): enforces stage gates, strict `allowed_paths` diff containment, minimum-context handoffs, evidence corroboration, and bounded remediation.
+- **Stage 1 — Architect** ([`agents/01-arch.md`](agents/01-arch.md)): defines the smallest safe change, delta threat model, and Scope Contract (`SDLC Stage`, `allowed_paths`, `forbidden_paths`, `allow_new_deps`, `non_goals`, `acceptance_criteria`) for human sign-off.
+- **Stage 2 — Implementer** ([`agents/02-impl.md`](agents/02-impl.md)): implements strictly within `allowed_paths`, runs developer checks, and freezes a Candidate Build (exact commit SHA / artifact hash).
+- **Stage 3 — Security Reviewer** ([`agents/03-sec.md`](agents/03-sec.md)): audits the frozen Candidate Build in a fresh context (without Implementer reasoning) for scope compliance, security weaknesses, and static/secret scan findings.
+- **Stage 4 — QA Engineer** ([`agents/04-qa.md`](agents/04-qa.md)): tests the frozen Candidate Build in a fresh context as untrusted, verifying `acceptance_criteria` traceability alongside functional, negative/boundary, and regression checks.
+- **Stages 5–6 — Technical Writer & Handoff Coordinator** ([`agents/05-docs.md`](agents/05-docs.md)): updates in-scope docs strictly from the Final Verified Build and produces the Stage 6 handoff summary for human Approvers.
 
-A human owner sits above the team and approves releases. Nothing ships on an agent's say-so alone.
+A human Approver sits above the team. **No Stage 2 delegation or file modification is permitted until the human Approver explicitly approves the Stage 1 Scope Contract**, and nothing is pushed, merged to protected branches, or released without human authorization.
 
-The release pipeline is deliberately short. On the final build, there is **one security review and one QA run**, and then the release goes out.
+Verification is bounded and independent: Critical or High findings force a return to Stage 2 (capped at **3 remediation cycles**, then escalated as `Blocked`), and any fix requires re-verification on the updated frozen build before the Stage 6 handoff.
 
 ## Our standards
 
@@ -64,9 +67,9 @@ The full table, with a line on what each standard covers, is in [CONTRIBUTING.md
 
 What matters is how the code is made. The pipeline that produces your change needs to follow the same standards our AI agent team follows. Our contribution standards apply to every contribution, human or AI. Here's how to contribute:
 
-1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), and give [`AGENTS.md`](AGENTS.md) to your AI coding agent and its subagents as their governing standard.
-2. Follow [How your AI pipeline needs to follow these standards](CONTRIBUTING.md#how-your-ai-pipeline-needs-to-follow-these-standards), and paste the [AI & Subagent Contribution Checklist](CONTRIBUTING.md#ai--subagent-contribution-checklist) and structured handoff into your pull request.
-3. Complete the independent security review and layered QA verification on a frozen candidate build, with bounded remediation (up to 3 cycles) and post-remediation re-verification after any fix, before you open the pull request.
+1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), and configure your AI coding agent and subagents using [`AGENTS.md`](AGENTS.md) and [`agents/`](agents/). Each stage loads **only** [`agents/core.md`](agents/core.md) plus its single active role card—do not load cross-stage cards.
+2. Follow [How your AI pipeline needs to follow these standards](CONTRIBUTING.md#how-your-ai-pipeline-needs-to-follow-these-standards), get human approval on the Stage 1 Scope Contract before modifying files, and include the Stage 6 handoff summary ([`agents/05-docs.md`](agents/05-docs.md)) and [AI & Subagent Contribution Checklist](CONTRIBUTING.md#ai--subagent-contribution-checklist) in your pull request.
+3. Complete the fresh-context Stage 3 Security Review and Stage 4 QA verification on a frozen Candidate Build, with bounded remediation (up to 3 cycles for Critical/High findings) and re-verification after any fix, before you open the pull request.
 4. Open the pull request on the relevant project repository.
 
 **What gets a pull request accepted.** Our review decides. "We don't mind cleaning up some of your slop, if it's within reasonable quantity." In practice, a contribution is ready for human review and acceptable when:
