@@ -14,13 +14,17 @@ The projects themselves live in their own repositories, listed below.
 
 ## Who we are and what we build
 
-AvalonWave Software makes hobbyist software: a lean Linux desktop, offline CAD, a compliance dashboard in the works, and a game on the side. Here's where each project stands today.
+AvalonWave Software makes hobbyist software: a lean Linux desktop, a hardened network reconnaissance MCP server, offline CAD, desktop configs, and a game on the side. Here's where each public project stands today.
 
 ### [AvalonOS](https://github.com/AvalonWaveSoftware/AvalonOS)
 
-AvalonOS is our lean desktop Linux distribution, built around practical security that is on by default. It's built on **Fedora 44**, so you can rely on Fedora packages. The session is **Wayland-only** and uses the **niri** compositor with scrollable tiling, and its default keybindings are set up i3-style for people coming from i3.
+AvalonOS is our lean desktop Linux distribution, built around practical security that is on by default and hardened to a tailored **CIS Red Hat Enterprise Linux 10 Level 2 Workstation** profile. It's built on **Fedora 44**, so you can rely on Fedora packages. The session is **Wayland-only** and uses the **niri** compositor with scrollable tiling, and its default keybindings are set up i3-style for people coming from i3.
 
-Current release: [v0.3.2](https://github.com/AvalonWaveSoftware/AvalonOS/releases/tag/v0.3.2).
+Current release: [v0.4.6](https://github.com/AvalonWaveSoftware/AvalonOS/releases/tag/v0.4.6).
+
+### [netrecon-mcp](https://github.com/AvalonWaveSoftware/netrecon-mcp)
+
+`netrecon-mcp` is a hardened, read-only network reconnaissance Model Context Protocol (MCP) server built on a digest-pinned **Fedora 44** container using GPG-verified Fedora RPM packages. It exposes six strictly bounded tools (`ping`, `nmap_scan`, `dig_lookup`, `whois_lookup`, `http_check`, and `tracepath`) with untrusted-output tagging. Intended for authorized, internal use only unless you hold an Nmap OEM license (BSD-3-Clause covers only `netrecon-mcp`'s own code). No tagged releases yet.
 
 ### [Avalon CAD](https://github.com/AvalonWaveSoftware/Avalon-CAD)
 
@@ -28,13 +32,13 @@ Avalon CAD is offline CAD for dimensioned, 3D-printable parts. It runs on Androi
 
 Latest release: [v3.0.0](https://github.com/AvalonWaveSoftware/Avalon-CAD/releases/tag/v3.0.0). **Development of Avalon CAD is currently paused.**
 
-### [OpenSCAP Compliance Hub](https://github.com/AvalonWaveSoftware/Avalon-Scap-Compliance-Hub)
-
-OpenSCAP Compliance Hub is a self-hostable, multi-tenant web dashboard for tracking Linux system compliance from OpenSCAP ARF XML files. It's in early development and has no releases yet.
-
 ### [Platform-Game](https://github.com/AvalonWaveSoftware/Platform-Game)
 
 Platform-Game is Kable's first game. The [FirstGame](https://github.com/AvalonWaveSoftware/Platform-Game/releases/tag/FirstGame) release is on GitHub.
+
+### [AW-Niri-I3](https://github.com/AvalonWaveSoftware/AW-Niri-I3)
+
+AW-Niri-I3 holds a standalone Fedora niri desktop configuration and install script with i3-style keybindings.
 
 ## How we work
 
